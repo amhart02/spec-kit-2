@@ -1,0 +1,363 @@
+openapi: 3.0.3
+info:
+  title: BucketList API
+  version: 1.0.0
+servers:
+  - url: https://localhost:5001
+security:
+  - bearerAuth: []
+paths:
+  /auth/register:
+    post:
+      summary: Register a new user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+      responses:
+        '201':
+          description: Created
+  /auth/login:
+    post:
+      summary: Login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: OK
+  /auth/logout:
+    post:
+      summary: Logout
+      responses:
+        '204':
+          description: No Content
+  /lists:
+    get:
+      summary: Get all bucket lists for the current user
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/BucketList'
+    post:
+      summary: Create a new bucket list
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateBucketListRequest'
+      responses:
+        '201':
+          description: Created
+  /lists/{listId}:
+    parameters:
+      - name: listId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    get:
+      summary: Get a bucket list
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BucketList'
+    put:
+      summary: Update a bucket list
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateBucketListRequest'
+      responses:
+        '200':
+          description: OK
+    delete:
+      summary: Delete a bucket list
+      responses:
+        '204':
+          description: No Content
+  /lists/{listId}/items:
+    parameters:
+      - name: listId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    get:
+      summary: Get items for a list
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/BucketListItem'
+    post:
+      summary: Add an item to a list
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateBucketListItemRequest'
+      responses:
+        '201':
+          description: Created
+  /lists/{listId}/items/{itemId}:
+    parameters:
+      - name: listId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: itemId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    patch:
+      summary: Update an item
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateBucketListItemRequest'
+      responses:
+        '200':
+          description: OK
+    delete:
+      summary: Delete an item
+      responses:
+        '204':
+          description: No Content
+  /lists/{listId}/items/{itemId}/complete:
+    post:
+      summary: Mark item complete
+      parameters:
+        - name: listId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: itemId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: OK
+  /lists/{listId}/items/{itemId}/uncomplete:
+    post:
+      summary: Unmark item complete
+      parameters:
+        - name: listId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: itemId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: OK
+  /ideas:
+    get:
+      summary: Browse idea library
+      parameters:
+        - name: q
+          in: query
+          schema:
+            type: string
+        - name: category
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Idea'
+  /ideas/{ideaId}:
+    parameters:
+      - name: ideaId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    get:
+      summary: Get idea details
+      responses:
+        '200':
+          description: OK
+  /lists/{listId}/items/from-idea:
+    post:
+      summary: Add an item to a list from an idea
+      parameters:
+        - name: listId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AddItemFromIdeaRequest'
+      responses:
+        '201':
+          description: Created
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    RegisterRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          minLength: 8
+    LoginRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+    BucketList:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        description:
+          type: string
+        lastEditedAt:
+          type: string
+          format: date-time
+    CreateBucketListRequest:
+      type: object
+      required: [title]
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+    UpdateBucketListRequest:
+      type: object
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+    BucketListItem:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        notes:
+          type: string
+        targetDate:
+          type: string
+          format: date
+        isCompleted:
+          type: boolean
+        completedAt:
+          type: string
+          format: date-time
+        ideaId:
+          type: string
+          format: uuid
+    CreateBucketListItemRequest:
+      type: object
+      required: [title]
+      properties:
+        title:
+          type: string
+        notes:
+          type: string
+        targetDate:
+          type: string
+          format: date
+    UpdateBucketListItemRequest:
+      type: object
+      properties:
+        title:
+          type: string
+        notes:
+          type: string
+        targetDate:
+          type: string
+          format: date
+        isCompleted:
+          type: boolean
+    AddItemFromIdeaRequest:
+      type: object
+      required: [ideaId]
+      properties:
+        ideaId:
+          type: string
+          format: uuid
+    Idea:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        description:
+          type: string
+        category:
+          type: string

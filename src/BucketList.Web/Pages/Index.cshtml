@@ -1,0 +1,50 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="page-hero mb-5">
+    <div class="row align-items-center">
+        <div class="col-lg-7">
+            <span class="bl-pill mb-3">Plan. Pursue. Celebrate.</span>
+            <h1 class="display-5 mb-3">Build the bucket list you actually finish.</h1>
+            <p class="mb-4">Capture bold ideas, break them into actionable steps, and stay inspired with curated suggestions.</p>
+            <div class="d-flex gap-3 flex-wrap">
+                <a class="btn btn-primary btn-lg" asp-page="/Lists/Index">View My Lists</a>
+                <a class="btn btn-outline-primary btn-lg" asp-page="/Ideas/Index">Browse Ideas</a>
+            </div>
+        </div>
+        <div class="col-lg-5 mt-4 mt-lg-0">
+            <div class="bl-card p-4">
+                <h5>Quick Start</h5>
+                <ul class="list-unstyled text-muted mb-0">
+                    <li class="mb-2">Create your first list</li>
+                    <li class="mb-2">Add items and target dates</li>
+                    <li>Track progress as you complete them</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="bl-card p-4 h-100">
+            <h5>Personalized Lists</h5>
+            <p class="text-muted">Organize goals, travel plans, and life milestones in one place.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="bl-card p-4 h-100">
+            <h5>Idea Library</h5>
+            <p class="text-muted">Browse curated ideas by category and add them to your list instantly.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="bl-card p-4 h-100">
+            <h5>Progress Tracking</h5>
+            <p class="text-muted">Check off completed items and see what’s next at a glance.</p>
+        </div>
+    </div>
+</div>

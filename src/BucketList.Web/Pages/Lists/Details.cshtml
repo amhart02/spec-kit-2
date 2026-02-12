@@ -1,0 +1,117 @@
+@page "{id:guid}"
+@model BucketList.Web.Pages.Lists.DetailsModel
+@{
+    ViewData["Title"] = Model.ListTitle;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1>@Model.ListTitle</h1>
+        @if (!string.IsNullOrWhiteSpace(Model.ListDescription))
+        {
+            <p class="text-muted">@Model.ListDescription</p>
+        }
+    </div>
+    <a class="btn btn-outline-secondary" asp-page="Index">Back to Lists</a>
+</div>
+
+<div class="mb-3">
+    <div class="progress mb-2" style="height: 8px;">
+        <div class="progress-bar" role="progressbar"
+             style="width: @Model.ProgressPercent%;"
+             aria-valuenow="@Model.ProgressPercent" aria-valuemin="0" aria-valuemax="100">
+        </div>
+    </div>
+    <small class="text-muted">@Model.CompletedCount / @Model.TotalCount completed (@Model.ProgressPercent%)</small>
+</div>
+
+<section class="mb-4">
+    <div class="d-flex justify-content-between align-items-center">
+        <h2 class="h5 mb-0">Add Item</h2>
+        <a class="btn btn-outline-primary btn-sm" asp-page="/Ideas/Index" asp-route-listId="@Model.ListId">Browse Ideas</a>
+    </div>
+    <form method="post" asp-page-handler="Add" asp-route-id="@Model.ListId" class="row g-3">
+        <div asp-validation-summary="All" class="text-danger"></div>
+        <div class="col-md-6">
+            <label asp-for="NewItem.Title" class="form-label"></label>
+            <input asp-for="NewItem.Title" class="form-control" />
+            <span asp-validation-for="NewItem.Title" class="text-danger"></span>
+        </div>
+        <div class="col-12">
+            <label asp-for="NewItem.Notes" class="form-label"></label>
+            <textarea asp-for="NewItem.Notes" class="form-control" rows="2"></textarea>
+            <span asp-validation-for="NewItem.Notes" class="text-danger"></span>
+        </div>
+        <div class="col-12">
+            <button type="submit" class="btn btn-primary">Add Item</button>
+        </div>
+    </form>
+</section>
+
+<section>
+    <h2 class="h5">Items</h2>
+
+    @if (!Model.Items.Any())
+    {
+        <div class="alert alert-info">No items yet. Add one to get started.</div>
+    }
+    else
+    {
+        <div class="list-group">
+            @foreach (var item in Model.Items)
+            {
+                <div class="list-group-item">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <div class="d-flex align-items-center gap-2">
+                                <form method="post" asp-page-handler="Toggle" asp-route-itemId="@item.Id" class="d-inline">
+                                    <button type="submit" class="btn btn-sm @(item.IsCompleted ? "btn-success" : "btn-outline-secondary")">
+                                        @(item.IsCompleted ? "Completed" : "Mark Complete")
+                                    </button>
+                                </form>
+                                <strong class="@(item.IsCompleted ? "text-decoration-line-through" : "")">@item.Title</strong>
+                            </div>
+                            @if (!string.IsNullOrWhiteSpace(item.Notes))
+                            {
+                                <div class="text-muted">@item.Notes</div>
+                            }
+                        </div>
+                        <div class="d-flex gap-2">
+                            <a class="btn btn-outline-secondary btn-sm" asp-page-handler="Edit" asp-route-editItemId="@item.Id">Edit</a>
+                            <form method="post" asp-page-handler="Delete" asp-route-itemId="@item.Id">
+                                <button type="submit" class="btn btn-outline-danger btn-sm">Delete</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    @if (Model.EditItem?.Id == item.Id)
+                    {
+                        <form method="post" asp-page-handler="Edit" class="mt-3">
+                            <input type="hidden" asp-for="EditItem.Id" />
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label asp-for="EditItem.Title" class="form-label"></label>
+                                    <input asp-for="EditItem.Title" class="form-control" />
+                                    <span asp-validation-for="EditItem.Title" class="text-danger"></span>
+                                </div>
+                                <div class="col-12">
+                                    <label asp-for="EditItem.Notes" class="form-label"></label>
+                                    <textarea asp-for="EditItem.Notes" class="form-control" rows="2"></textarea>
+                                    <span asp-validation-for="EditItem.Notes" class="text-danger"></span>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-primary btn-sm">Save</button>
+                                    <a class="btn btn-link btn-sm" asp-route-id="@Model.ListId">Cancel</a>
+                                </div>
+                            </div>
+                        </form>
+                    }
+                </div>
+            }
+        </div>
+    }
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

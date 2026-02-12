@@ -1,0 +1,126 @@
+:root {
+  --bl-primary: #4f46e5;
+  --bl-primary-strong: #4338ca;
+  --bl-surface: #ffffff;
+  --bl-muted: #f3f4f6;
+  --bl-text: #0f172a;
+  --bl-subtle: #64748b;
+}
+
+html {
+  font-size: 15px;
+  position: relative;
+  min-height: 100%;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+body {
+  margin-bottom: 60px;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: var(--bl-text);
+  background: var(--bl-muted);
+}
+
+.navbar {
+  backdrop-filter: blur(6px);
+}
+
+.navbar-brand {
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.page-hero {
+  background: radial-gradient(circle at top left, rgba(79, 70, 229, 0.15), transparent 60%),
+    linear-gradient(135deg, rgba(79, 70, 229, 0.12), rgba(255, 255, 255, 0.8));
+  border-radius: 24px;
+  padding: 3rem 2.5rem;
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
+}
+
+.page-hero h1 {
+  font-weight: 700;
+}
+
+.page-hero p {
+  color: var(--bl-subtle);
+  font-size: 1.1rem;
+}
+
+.bl-card {
+  border: none;
+  border-radius: 18px;
+  background: var(--bl-surface);
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+}
+
+.bl-card h5 {
+  font-weight: 600;
+}
+
+.bl-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(79, 70, 229, 0.12);
+  color: var(--bl-primary-strong);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.btn-primary {
+  background-color: var(--bl-primary);
+  border-color: var(--bl-primary);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: var(--bl-primary-strong);
+  border-color: var(--bl-primary-strong);
+}
+
+.btn-outline-primary {
+  color: var(--bl-primary);
+  border-color: var(--bl-primary);
+}
+
+.btn-outline-primary:hover {
+  background-color: var(--bl-primary);
+  border-color: var(--bl-primary);
+}
+
+.list-group-item {
+  border: none;
+  border-radius: 16px !important;
+  margin-bottom: 0.75rem;
+  box-shadow: 0 8px 16px rgba(15, 23, 42, 0.06);
+}
+
+.form-control,
+.form-select,
+.btn {
+  border-radius: 12px;
+}
+
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem rgba(79, 70, 229, 0.4);
+}
+
+.text-muted {
+  color: var(--bl-subtle) !important;
+}
+
+.footer {
+  background: transparent;
+}

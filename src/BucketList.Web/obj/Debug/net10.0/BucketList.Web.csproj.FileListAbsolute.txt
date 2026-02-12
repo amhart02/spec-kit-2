@@ -1,0 +1,9 @@
+/Users/alaynahart/Downloads/spec-kit-template-copilot-sh-v0.0.90/src/BucketList.Web/obj/Debug/net10.0/BucketList.Web.csproj.AssemblyReference.cache
+/Users/alaynahart/Downloads/spec-kit-template-copilot-sh-v0.0.90/src/BucketList.Web/obj/Debug/net10.0/rpswa.dswa.cache.json
+/Users/alaynahart/Downloads/spec-kit-template-copilot-sh-v0.0.90/src/BucketList.Web/obj/Debug/net10.0/BucketList.Web.GeneratedMSBuildEditorConfig.editorconfig
+/Users/alaynahart/Downloads/spec-kit-template-copilot-sh-v0.0.90/src/BucketList.Web/obj/Debug/net10.0/BucketList.Web.AssemblyInfoInputs.cache
+/Users/alaynahart/Downloads/spec-kit-template-copilot-sh-v0.0.90/src/BucketList.Web/obj/Debug/net10.0/BucketList.Web.AssemblyInfo.cs
+/Users/alaynahart/Downloads/spec-kit-template-copilot-sh-v0.0.90/src/BucketList.Web/obj/Debug/net10.0/BucketList.Web.csproj.CoreCompileInputs.cache
+/Users/alaynahart/Downloads/spec-kit-template-copilot-sh-v0.0.90/src/BucketList.Web/obj/Debug/net10.0/BucketList.Web.MvcApplicationPartsAssemblyInfo.cache
+/Users/alaynahart/Downloads/spec-kit-template-copilot-sh-v0.0.90/src/BucketList.Web/obj/Debug/net10.0/BucketList.Web.RazorAssemblyInfo.cache
+/Users/alaynahart/Downloads/spec-kit-template-copilot-sh-v0.0.90/src/BucketList.Web/obj/Debug/net10.0/BucketList.Web.RazorAssemblyInfo.cs

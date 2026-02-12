@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/BucketList.Web/BucketList.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/BucketList.IntegrationTests/BucketList.IntegrationTests.csproj" />
+    <Project Path="tests/BucketList.UnitTests/BucketList.UnitTests.csproj" />
+  </Folder>
+</Solution>
